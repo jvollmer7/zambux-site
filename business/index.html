@@ -19,6 +19,21 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap">
 <link rel="stylesheet" href="/site.css">
 <style>
+.dt-grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.dt{background:#fff;border:1px solid var(--line);border-radius:22px;padding:14px 14px 22px;display:flex;flex-direction:column;gap:8px;transition:transform .15s ease,box-shadow .15s ease}
+.dt:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(11,37,69,.10)}
+.dt .tk{background:var(--navy);color:#fff;border-radius:14px;padding:22px 18px;min-height:132px;display:flex;flex-direction:column;justify-content:center;gap:6px;text-align:center;border:2px dashed rgba(255,255,255,.55);outline:6px solid var(--navy);outline-offset:-1px;margin-bottom:10px}
+.dt .tk-big{font:700 38px/1.02 'Space Grotesk',Inter,system-ui,sans-serif;letter-spacing:-.04em;color:var(--orange)}
+.dt .tk-big small{font-size:.5em;letter-spacing:0;color:#fff;font-weight:700}
+.dt .tk-big s{color:#fff;opacity:.6;font-size:.62em;text-decoration-thickness:2px;margin-right:2px}
+.dt .tk-sub{font-weight:600;font-size:14px;color:var(--soft)}
+.dt h3{font-size:23px;padding:0 10px}
+.dt p{color:var(--slate);margin:0;font-size:16px;padding:0 10px}
+.dt-ex{margin:6px 10px 0;padding-top:12px;border-top:1px solid var(--line);color:var(--navy);font-size:14.5px;line-height:1.45}
+.dt-ex b{display:inline-block;background:var(--tint);color:var(--navy);font-size:11px;letter-spacing:.1em;text-transform:uppercase;border-radius:99px;padding:3px 9px;margin-right:6px;font-weight:800}
+.dt-rules{margin:30px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:12px 28px;font-weight:700;color:var(--navy)}
+.dt-rules li{display:flex;align-items:center;gap:8px}
+@media (prefers-reduced-motion:reduce){.dt{transition:none}.dt:hover{transform:none}}
 .b-grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
 .b-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px}
 .b-card .disp{font-size:23px}
@@ -176,14 +191,42 @@ thead th.on .ph-card .tag{background:var(--orange)!important;color:var(--navy)!i
 
 <section id="types" class="pad">
   <div class="w">
-    <h2 class="big" style="max-width:14em;margin-bottom:40px">Four deal types. Every one is at least 50% off.</h2>
-    <div class="b-grid">
-      <div class="b-card"><div class="disp">Percent off</div><p>50, 60, 70 or 80% off one item or a whole category.</p></div>
-      <div class="b-card"><div class="disp">Buy one, get one</div><p>The second is free. That&rsquo;s 50% off, and customers love it.</p></div>
-      <div class="b-card"><div class="disp">Price drop</div><p>A regular price and a new price at least half off.</p></div>
-      <div class="b-card"><div class="disp">Free item</div><p>Give something away, with or without a purchase. Add a price limit.</p></div>
+    <div class="eyebrow">Deal types</div>
+    <h2 class="big" style="max-width:15em;margin:10px 0 14px">Four ways to say yes. Every one is at least 50% off.</h2>
+    <p style="font-size:18px;color:var(--slate);max-width:34em;margin:0 0 40px">Pick the one that fits the moment. You set the item, the hours and how many people can grab it.</p>
+    <div class="dt-grid">
+      <article class="dt">
+        <div class="tk" aria-hidden="true"><span class="tk-big">60<small>%</small> OFF</span><span class="tk-sub">any brisket plate</span></div>
+        <h3 class="disp">Percent off</h3>
+        <p>50, 60, 70 or 80% off one item or a whole category.</p>
+        <div class="dt-ex"><b>Try it</b> Slow Tuesday lunch? Put your best plate at 60% off until 2.</div>
+      </article>
+      <article class="dt">
+        <div class="tk" aria-hidden="true"><span class="tk-big">BUY 1<small> GET </small>1</span><span class="tk-sub">burger, second is free</span></div>
+        <h3 class="disp">Buy one, get one</h3>
+        <p>The second is free. That&rsquo;s 50% off, and customers bring a friend.</p>
+        <div class="dt-ex"><b>Try it</b> Bring in tables of two, not just one.</div>
+      </article>
+      <article class="dt">
+        <div class="tk" aria-hidden="true"><span class="tk-big"><s>$24</s> $11</span><span class="tk-sub">large pizza</span></div>
+        <h3 class="disp">Price drop</h3>
+        <p>Show the regular price and a new price at least half off.</p>
+        <div class="dt-ex"><b>Try it</b> Clear a slow afternoon with one clear number.</div>
+      </article>
+      <article class="dt">
+        <div class="tk" aria-hidden="true"><span class="tk-big">FREE</span><span class="tk-sub">croissant with any coffee</span></div>
+        <h3 class="disp">Free item</h3>
+        <p>Give something away, with or without a purchase. Add a price limit.</p>
+        <div class="dt-ex"><b>Try it</b> A free pastry turns a coffee into a visit.</div>
+      </article>
     </div>
-    <p style="margin:22px 0 0;color:var(--slate);max-width:40em">Built for restaurants first, and made to fit salons, fitness and other services as we open them.</p>
+    <ul class="dt-rules" aria-label="What is true of every deal">
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF7A00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>50% off or better, always</li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF7A00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>You pick the start and end</li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF7A00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>You set how many can grab it</li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF7A00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Staff scan every code</li>
+    </ul>
+    <p style="margin:26px 0 0;color:var(--slate);max-width:40em">Built for restaurants first, and made to fit salons, fitness and other services as we open them.</p>
   </div>
 </section>
 
