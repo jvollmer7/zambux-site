@@ -99,6 +99,23 @@ h2.big{font-size:clamp(36px,5vw,56px);line-height:1}
 .num{width:46px;height:46px;border-radius:99px;background:var(--orange);color:var(--navy);font:700 22px 'Space Grotesk';display:flex;align-items:center;justify-content:center}
 .step .disp{font-size:30px}
 .step p{color:var(--slate);font-size:17px;max-width:20em;margin:6px 0 0}
+/* How it works: a dashed path joins the numbers, and each phone has a badge for its moment */
+#how{overflow-x:clip}
+.step .pw{position:relative}
+.num-row{position:relative;width:100%;display:flex;justify-content:center}
+.num-row .num{position:relative;z-index:1;box-shadow:0 0 0 8px #fff}
+.num.done{background:var(--green);color:#fff}
+.sbadge{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:8px;font:800 14px Inter,sans-serif;padding:10px 14px;border-radius:14px;box-shadow:0 14px 30px rgba(11,37,69,.22);white-space:nowrap}
+.sbadge .dot{width:9px;height:9px;border-radius:9px;background:#16A34A;display:inline-block}
+.sbadge.b1{background:#fff;color:var(--navy);right:-58px;top:120px;transform:rotate(3deg)}
+.sbadge.b2{background:var(--orange);color:var(--navy);left:-96px;top:250px;transform:rotate(-3deg)}
+.sbadge.b3{background:var(--green);color:#fff;right:-70px;top:400px;transform:rotate(3deg)}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:12px}
+.facts span{font:700 12.5px Inter,sans-serif;color:var(--navy);background:var(--tint);padding:6px 10px;border-radius:99px}
+@media (min-width:921px){
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .step:not(:last-child) .num-row::after{content:"";position:absolute;left:50%;top:50%;width:calc(100% + 40px);border-top:3px dashed rgba(255,122,0,.55)}
+}
 
 /* split + trust */
 .split{display:flex;flex-wrap:wrap;align-items:center;gap:48px}
@@ -193,6 +210,9 @@ body[data-device=desktop] .dl [data-for=ios],body[data-device=desktop] .dl [data
   .ticket .pic{height:200px}
   .stat{font-size:56px}
   .step .phone{width:200px}
+  .sbadge.b1{right:-30px;top:96px}
+  .sbadge.b2{left:-40px;top:385px}
+  .sbadge.b3{right:-40px;top:330px}
   .final-in{padding:56px 0}
   .final-in .btn{width:100%}
   .qr{display:none}
