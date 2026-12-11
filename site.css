@@ -162,6 +162,7 @@ details.q p{color:var(--slate);margin:10px 0 0;max-width:34em}
 .foot-in a:hover{color:#fff}
 .foot-in .sp{flex:1}
 .foot-in .biz{color:#fff;font-weight:800}
+.foot-in .copy{flex-basis:100%;font-size:13px;font-weight:500;opacity:.75}
 
 /* get the app + forms */
 .card{background:#fff;border-radius:26px;padding:32px}

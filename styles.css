@@ -171,6 +171,9 @@ footer .fine { grid-column: 1 / -1; border-top: 1px solid #16294A; padding-top: 
 .legal .draft { background: #FFF4E8; border: 2px solid var(--orange); border-radius: 14px; padding: 16px 18px; font-weight: 700; color: var(--navy); margin-bottom: 36px; }
 .legal h2 { font-size: 24px; margin: 38px 0 10px; letter-spacing: -.02em; }
 .legal p { color: #2A3750; font-size: 17px; }
+.legal p + p { margin-top: 12px; }
+.legal ul { list-style: disc; padding-left: 22px; margin: 0 0 12px; display: grid; gap: 8px; }
+.legal li { color: #2A3750; font-size: 17px; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 920px) {
